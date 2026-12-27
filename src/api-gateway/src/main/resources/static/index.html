@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parties Prenantes</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<header>
+  <h1>Parties Prenantes</h1>
+  <div class="switch" role="group" aria-label="Point de vue">
+    <button data-side="team" aria-pressed="true">Équipe projet</button>
+    <button data-side="own" aria-pressed="false">Partie prenante</button>
+  </div>
+</header>
+<p id="message" role="status" hidden></p>
+
+<main id="team">
+  <div class="top">
+    <p id="summary"></p>
+    <button id="add" class="primary">Ajouter une partie prenante</button>
+  </div>
+  <nav aria-label="Vues">
+    <button data-tab="map" aria-pressed="true">Carte d'influence</button>
+    <button data-tab="list" aria-pressed="false">Registre</button>
+    <button data-tab="mails" aria-pressed="false">Emails <span id="count"></span></button>
+  </nav>
+  <div class="work">
+    <div>
+      <section id="map" aria-label="Carte d'influence"></section>
+      <section id="list" hidden>
+        <input id="search" type="search" placeholder="Chercher un nom ou un rôle" aria-label="Chercher un nom ou un rôle">
+        <div class="scroll"><table>
+          <thead><tr><th>Nom<th>Rôle<th>Stratégie<th>Engagement</thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </section>
+      <section id="mails" hidden></section>
+    </div>
+    <aside id="file" aria-label="Fiche" tabindex="-1"></aside>
+  </div>
+</main>
+
+<main id="own" hidden></main>
+
+<dialog id="dialog" aria-labelledby="title"></dialog>
+<script src="app.js?v=5"></script>
+</body>
+</html>

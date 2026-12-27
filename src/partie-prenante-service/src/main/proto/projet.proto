@@ -1,0 +1,18 @@
+syntax = "proto3";
+option java_multiple_files = true;
+option java_package = "tn.tp.dev.grpc";
+option java_outer_classname = "ProjetProto";
+
+service ProjetService {
+  rpc VerifierProjet (ProjetRequest) returns (ProjetResponse);
+}
+
+message ProjetRequest {
+  string id = 1;
+}
+
+message ProjetResponse {
+  string id = 1;
+  string nom = 2;
+  bool actif = 3;
+}

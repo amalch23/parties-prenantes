@@ -1,0 +1,33 @@
+syntax = "proto3";
+option java_multiple_files = true;
+option java_package = "tn.tp.dev.grpc.livrable";
+
+service LivrableService {
+  rpc ListerLivrables (LivrablesRequest) returns (LivrablesResponse);
+  rpc ValiderLivrable (ValidationRequest) returns (ValidationResponse);
+}
+
+message LivrablesRequest {
+  string projetId = 1;
+}
+
+message LivrablesResponse {
+  repeated Livrable livrables = 1;
+}
+
+message ValidationRequest {
+  string projetId = 1;
+  string livrableId = 2;
+  string partiePrenanteId = 3;
+}
+
+message ValidationResponse {
+  bool trouve = 1;
+  Livrable livrable = 2;
+}
+
+message Livrable {
+  string id = 1;
+  string nom = 2;
+  bool valide = 3;
+}

@@ -1,0 +1,67 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: partie-prenante-service
+  datasource:
+    url: jdbc:h2:file:./data/parties-prenantes
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      acks: all
+      properties:
+        max.block.ms: 3000
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    hostname: localhost
+grpc:
+  server:
+    port: -1
+  client:
+    projet-service:
+      address: static://localhost:9090
+      negotiationType: plaintext
+    planning-service:
+      address: static://localhost:9090
+      negotiationType: plaintext
+    livrable-service:
+      address: static://localhost:9090
+      negotiationType: plaintext
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        registerHealthIndicator: true
+    instances:
+      projet:
+        baseConfig: default
+      planning:
+        baseConfig: default
+      livrable:
+        baseConfig: default
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,circuitbreakers
+  endpoint:
+    health:
+      show-details: always

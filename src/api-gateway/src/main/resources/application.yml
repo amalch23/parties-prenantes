@@ -1,0 +1,31 @@
+server:
+  port: 8888
+spring:
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          no-cache: true
+  application:
+    name: api-gateway
+  cloud:
+    loadbalancer:
+      cache:
+        ttl: 3s
+    gateway:
+      routes:
+        - id: parties-prenantes
+          uri: lb://partie-prenante-service
+          predicates:
+            - Path=/parties-prenantes/**
+        - id: notifications
+          uri: lb://notification-service
+          predicates:
+            - Path=/notifications/**
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    registry-fetch-interval-seconds: 5
+  instance:
+    hostname: localhost
